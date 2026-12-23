@@ -185,6 +185,9 @@ class _DetailScreenState extends State<DetailScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
                   decoration: const BoxDecoration(
                     color: AppColors.background,
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(24),
+                    ),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -257,9 +260,11 @@ class _SectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: SizedBox(width: double.infinity, child: child),
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: SizedBox(width: double.infinity, child: child),
+      ),
     );
   }
 }
@@ -352,11 +357,18 @@ class _DetailTitleCard extends StatelessWidget {
             style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
-          Text(
-            destinasi.category.label,
-            style: const TextStyle(
-              fontSize: 13,
-              color: AppColors.textSecondary,
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: destinasi.category.chipColor,
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Text(
+              destinasi.category.label,
+              style: const TextStyle(
+                fontSize: 12,
+                color: AppColors.textPrimary,
+              ),
             ),
           ),
           const SizedBox(height: 8),
@@ -553,7 +565,15 @@ class _InfoRow extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 20, color: AppColors.textSecondary),
+        Container(
+          width: 36,
+          height: 36,
+          decoration: const BoxDecoration(
+            color: AppColors.primaryContainer,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(icon, size: 18, color: AppColors.primary),
+        ),
         const SizedBox(width: 12),
         Expanded(
           child: Column(
@@ -608,19 +628,20 @@ class _DetailFacilities extends StatelessWidget {
                     vertical: 8,
                   ),
                   decoration: BoxDecoration(
-                    border: Border.all(color: AppColors.divider),
+                    color: AppColors.primaryContainer,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(item.icon, size: 18, color: AppColors.textSecondary),
+                      Icon(item.icon, size: 18, color: AppColors.primaryDark),
                       const SizedBox(width: 8),
                       Text(
                         item.label,
                         style: const TextStyle(
                           fontSize: 13,
-                          color: AppColors.textPrimary,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.primaryDark,
                         ),
                       ),
                     ],
@@ -701,11 +722,14 @@ class _DetailGallery extends StatelessWidget {
             width: 124,
             height: 124,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: AppColors.divider),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: AppColors.primaryContainer,
+                width: 2,
+              ),
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(7),
+              borderRadius: BorderRadius.circular(10),
               child: Image.asset(
                 fallbackAsset,
                 fit: BoxFit.cover,
@@ -745,11 +769,14 @@ class _DetailGallery extends StatelessWidget {
                     onTap: () => _showFullScreen(context, imageUrl),
                     child: Container(
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: AppColors.divider),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: AppColors.primaryContainer,
+                          width: 2,
+                        ),
                       ),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(7),
+                        borderRadius: BorderRadius.circular(10),
                         child: CachedNetworkImage(
                           imageUrl: imageUrl,
                           width: 120,
@@ -759,7 +786,7 @@ class _DetailGallery extends StatelessWidget {
                             return Container(
                               width: 120,
                               height: 120,
-                              color: AppColors.divider,
+                              color: AppColors.primaryContainer,
                             );
                           },
                           errorWidget:

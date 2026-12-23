@@ -279,17 +279,17 @@ class _SearchField extends StatelessWidget {
           horizontal: 16,
           vertical: 14,
         ),
-        border: _fieldBorder(AppColors.divider, 1),
-        enabledBorder: _fieldBorder(AppColors.divider, 1),
-        focusedBorder: _fieldBorder(AppColors.primary, 2),
+        border: _pillBorder(AppColors.divider, 1),
+        enabledBorder: _pillBorder(AppColors.divider, 1),
+        focusedBorder: _pillBorder(AppColors.primary, 2),
       ),
     );
   }
 }
 
-OutlineInputBorder _fieldBorder(Color color, double width) {
+OutlineInputBorder _pillBorder(Color color, double width) {
   return OutlineInputBorder(
-    borderRadius: BorderRadius.circular(8),
+    borderRadius: BorderRadius.circular(28),
     borderSide: BorderSide(color: color, width: width),
   );
 }

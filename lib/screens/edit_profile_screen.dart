@@ -9,6 +9,7 @@ import 'package:if31_pab1_projectuas_sumselgo/models/akun.dart';
 import 'package:if31_pab1_projectuas_sumselgo/services/akun_service.dart';
 import 'package:if31_pab1_projectuas_sumselgo/services/form_validators.dart';
 import 'package:if31_pab1_projectuas_sumselgo/services/profile_image_service.dart';
+import 'package:if31_pab1_projectuas_sumselgo/theme/app_colors.dart';
 import 'package:if31_pab1_projectuas_sumselgo/widgets/info_note.dart';
 import 'package:if31_pab1_projectuas_sumselgo/widgets/password_field.dart';
 import 'package:if31_pab1_projectuas_sumselgo/widgets/profile_avatar.dart';
@@ -216,6 +217,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+            decoration: const BoxDecoration(
+              color: AppColors.primaryContainer,
+              borderRadius: BorderRadius.vertical(
+                bottom: Radius.circular(32),
+              ),
+            ),
             child: Column(
               children: [
                 ProfileAvatar(

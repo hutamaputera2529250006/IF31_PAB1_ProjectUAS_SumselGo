@@ -60,7 +60,6 @@ class DestinasiCard extends StatelessWidget {
                           },
                     ),
                   ),
-                  // TODO: 3. Ikon hati mengikuti status favorit dan bisa diketuk.
                   Positioned(
                     top: 4,
                     right: 4,
@@ -68,6 +67,11 @@ class DestinasiCard extends StatelessWidget {
                       isFavorite: isFavorite,
                       onTap: onFavoriteTap,
                     ),
+                  ),
+                  Positioned(
+                    left: 8,
+                    bottom: 8,
+                    child: _RatingBadge(rating: destinasi.rating),
                   ),
                 ],
               ),
@@ -110,23 +114,25 @@ class DestinasiCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 4),
-                  Row(
-                    children: [
-                      _RatingText(rating: destinasi.rating),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          destinasi.category.label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontSize: 11,
-                            color: AppColors.textSecondary,
-                          ),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    width: double.infinity,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: destinasi.category.chipColor,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        destinasi.category.label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: AppColors.textPrimary,
                         ),
                       ),
-                    ],
+                    ),
                   ),
                 ],
               ),
@@ -163,26 +169,41 @@ class _FavoriteBadge extends StatelessWidget {
   }
 }
 
-class _RatingText extends StatelessWidget {
-  const _RatingText({required this.rating});
+class _RatingBadge extends StatelessWidget {
+  const _RatingBadge({required this.rating});
 
   final double? rating;
 
   @override
   Widget build(BuildContext context) {
     final double? value = rating;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (value != null) ...[
-          const Icon(Icons.star, size: 14, color: AppColors.rating),
-          const SizedBox(width: 2),
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.6),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (value != null) ...[
+            const Icon(Icons.star, size: 14, color: AppColors.rating),
+            const SizedBox(width: 4),
+          ],
+          Flexible(
+            child: Text(
+              value != null ? value.toStringAsFixed(1) : 'Belum dinilai',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
+              ),
+            ),
+          ),
         ],
-        Text(
-          value != null ? value.toStringAsFixed(1) : 'Belum dinilai',
-          style: const TextStyle(fontSize: 11, color: AppColors.textPrimary),
-        ),
-      ],
+      ),
     );
   }
 }

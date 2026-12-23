@@ -18,7 +18,9 @@ final Logger _logger = Logger();
 
 const double _statCardHeight = 120;
 
+const double _statOverlap = 24;
 
+const double _statSpacer = _statCardHeight - _statOverlap + 16;
 
 const String _aboutText =
     'Project Pemrograman Aplikasi Bergerak 1 - Semester 3 - IF31 '
@@ -251,7 +253,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     categoryLabel: top?.label ?? 'Favorit kosong',
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: _statSpacer),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: _MenuCard(
@@ -325,8 +327,20 @@ class _ProfileHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Widget? card = statCard;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+    final Widget header = Container(
+      width: double.infinity,
+      padding: EdgeInsets.fromLTRB(
+        16,
+        8,
+        16,
+        card == null ? 24 : _statOverlap + 8,
+      ),
+      decoration: const BoxDecoration(
+        color: AppColors.primaryContainer,
+        borderRadius: BorderRadius.vertical(
+          bottom: Radius.circular(32),
+        ),
+      ),
       child: Column(
         children: [
           ProfileAvatar(
@@ -343,7 +357,7 @@ class _ProfileHeader extends StatelessWidget {
             style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,
-              color: AppColors.textPrimary,
+              color: AppColors.primaryDark,
             ),
           ),
           const SizedBox(height: 4),
@@ -355,16 +369,22 @@ class _ProfileHeader extends StatelessWidget {
               color: AppColors.textSecondary,
             ),
           ),
-          if (card != null) ...[
-            const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              height: _statCardHeight,
-              child: card,
-            ),
-          ],
         ],
       ),
+    );
+    if (card == null) return header;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        header,
+        Positioned(
+          left: 16,
+          right: 16,
+          bottom: _statOverlap - _statCardHeight,
+          height: _statCardHeight,
+          child: card,
+        ),
+      ],
     );
   }
 }
@@ -517,8 +537,8 @@ class _MenuTile extends StatelessWidget {
               constraints: const BoxConstraints(minWidth: 24),
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
               decoration: BoxDecoration(
-                border: Border.all(color: AppColors.divider),
-                borderRadius: BorderRadius.circular(8),
+                color: AppColors.primaryContainer,
+                borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
                 '$badgeCount',
@@ -526,7 +546,7 @@ class _MenuTile extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
+                  color: AppColors.primaryDark,
                 ),
               ),
             ),

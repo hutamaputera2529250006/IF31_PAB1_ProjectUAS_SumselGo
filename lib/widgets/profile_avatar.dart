@@ -59,7 +59,7 @@ class ProfileAvatar extends StatelessWidget {
                     color: AppColors.primary,
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: AppColors.surface,
+                      color: AppColors.primaryContainer,
                       width: 3,
                     ),
                   ),

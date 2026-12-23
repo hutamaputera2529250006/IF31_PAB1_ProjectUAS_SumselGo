@@ -62,7 +62,7 @@ class _Thumbnail extends StatelessWidget {
       width: 96,
       height: 96,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(12),
         child: Hero(
           tag: destinasi.heroTag,
           createRectTween: (Rect? begin, Rect? end) {
@@ -129,14 +129,24 @@ class _Info extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         _RatingLine(rating: destinasi.rating),
-        const SizedBox(height: 4),
-        Text(
-          destinasi.category.label,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            fontSize: 11,
-            color: AppColors.textSecondary,
+        const SizedBox(height: 6),
+        SizedBox(
+          width: double.infinity,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: destinasi.category.chipColor,
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Text(
+              destinasi.category.label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 11,
+                color: AppColors.textPrimary,
+              ),
+            ),
           ),
         ),
       ],
